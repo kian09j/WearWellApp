@@ -55,8 +55,13 @@ export function WelcomeScreen() {
           </div>
         </div>
 
-        <div className="card-soft card-stitched mt-5 overflow-hidden px-4 pt-3 pb-2">
-          <WardrobeRail className="mx-auto w-full max-w-[260px]" />
+        <div
+          className="card-soft card-stitched mt-5 overflow-hidden px-5 py-4"
+          style={{
+            background: 'radial-gradient(75% 70% at 50% 45%, #ffffff 0%, #fcf6f7 60%, #f5eff8 100%)',
+          }}
+        >
+          <WardrobeRail className="mx-auto w-full max-w-[235px]" />
         </div>
 
         <h1 className="mt-6 text-[2.5rem] leading-[1.03]">

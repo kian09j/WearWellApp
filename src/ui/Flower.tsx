@@ -86,61 +86,18 @@ export function MeadowSprig({
   )
 }
 
-/** Playful mini boutique rail illustration for onboarding and empty wardrobe moments. */
+/** Playful 3D miniature boutique wardrobe rail illustration for onboarding and empty states. */
 export function WardrobeRail({ className = '' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 280 124" className={className} fill="none" aria-hidden="true">
-      {/* airy pastel studio aura */}
-      <ellipse cx="140" cy="70" rx="118" ry="42" fill="var(--color-tint-niebo)" opacity="0.85" />
-      <ellipse cx="204" cy="64" rx="54" ry="32" fill="var(--color-tint-roz)" opacity="0.75" />
-      <ellipse cx="76" cy="74" rx="56" ry="30" fill="var(--color-tint-mieta)" opacity="0.8" />
-
-      {/* sleek studio rail */}
-      <line x1="28" y1="24" x2="252" y2="24" stroke="var(--color-ink)" strokeWidth="2.4" strokeLinecap="round" opacity="0.82" />
-      <circle cx="28" cy="24" r="3.6" fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth="1.6" />
-      <circle cx="252" cy="24" r="3.6" fill="var(--color-card)" stroke="var(--color-ink)" strokeWidth="1.6" />
-
-      {/* hanger 1 + eucalyptus knit jumper */}
-      <path d="M74 24v7m0 0c0-2 3-2 3 0l-14 9h28l-14-9" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
-      <path
-        d="M55 40 42 54l8 7 7-7v34h34V54l7 7 8-7-13-14c-3 4-9 6-19 6s-16-2-19-6Z"
-        fill="var(--color-koniczyna)"
-        stroke="var(--color-ink)"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <line x1="57" y1="78" x2="91" y2="78" stroke="var(--color-card)" strokeWidth="1.8" strokeDasharray="3 4" strokeLinecap="round" opacity="0.75" />
-
-      {/* hanger 2 + rose-crimson midi dress */}
-      <path d="M140 24v8m0 0c0-2 3-2 3 0l-13 8h26l-13-8" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
-      <path
-        d="M126 40h28l4 18 11 42H111l11-42 4-18Z"
-        fill="var(--color-mak)"
-        stroke="var(--color-ink)"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <path d="M122 58h36" stroke="var(--color-card)" strokeWidth="2" strokeLinecap="round" opacity="0.85" />
-      <circle cx="140" cy="58" r="2.6" fill="var(--color-slonecznik)" />
-
-      {/* hanger 3 + periwinkle shirt jacket */}
-      <path d="M206 24v7m0 0c0-2 3-2 3 0l-14 9h28l-14-9" stroke="var(--color-ink)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.68" />
-      <path
-        d="M189 40 178 52l7 7 6-6v35h30V53l6 6 7-7-11-12-17 7-17-7Z"
-        fill="var(--color-chaber)"
-        stroke="var(--color-ink)"
-        strokeWidth="1.6"
-        strokeLinejoin="round"
-      />
-      <line x1="206" y1="47" x2="206" y2="88" stroke="var(--color-card)" strokeWidth="1.6" opacity="0.85" />
-      <circle cx="201" cy="60" r="1.6" fill="var(--color-card)" />
-      <circle cx="201" cy="70" r="1.6" fill="var(--color-card)" />
-
-      {/* delicate studio sparkles */}
-      <path d="M36 92c1 4 3 6 7 7-4 1-6 3-7 7-1-4-3-6-7-7 4-1 6-3 7-7Z" fill="var(--color-slonecznik)" />
-      <path d="M245 86c.8 3 2.2 4.5 5 5.2-2.8.7-4.2 2.2-5 5.2-.8-3-2.2-4.5-5-5.2 2.8-.7 4.2-2.2 5-5.2Z" fill="var(--color-mak)" />
-      <circle cx="236" cy="42" r="3" fill="var(--color-bez)" />
-      <circle cx="44" cy="40" r="2.6" fill="var(--color-roz)" />
-    </svg>
+    <img
+      src="/icons/ui/wardrobe-rail.webp"
+      alt=""
+      width={720}
+      height={613}
+      draggable={false}
+      decoding="async"
+      aria-hidden="true"
+      className={`pointer-events-none h-auto select-none object-contain drop-shadow-[0_10px_18px_rgba(24,26,32,0.10)] ${className}`}
+    />
   )
 }
