@@ -503,7 +503,7 @@ export function ScanScreen() {
                           {showingCrop && !linked ? (
                             <img src={row.cropUrl} alt="" className="h-full w-full object-cover" />
                           ) : (
-                            <CategoryIcon category={row.category} size={26} className="text-ink/60" />
+                            <CategoryIcon category={row.category} size={34} />
                           )}
                         </span>
                         <span

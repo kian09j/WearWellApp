@@ -18,7 +18,7 @@ export function LogTile({ item, selected, onToggle }: LogTileProps) {
         }`}
       >
         <span className="relative block h-full w-full overflow-hidden rounded-[16px]">
-          <ItemThumb item={item} iconSize={34} />
+          <ItemThumb item={item} iconSize={50} />
           {selected && <span className="absolute inset-0 bg-koniczyna/12" aria-hidden="true" />}
         </span>
         {selected && (

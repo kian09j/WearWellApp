@@ -232,8 +232,8 @@ export function StatsScreen() {
           return (
             <li key={id}>
               <button type="button" onClick={() => setEditing(id)} className="flex w-full items-start gap-3 px-4 py-3.5 text-left hover:bg-sand/50">
-                <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-sand text-ink/70">
-                  <CategoryIcon category={id} size={22} />
+                <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-sand/80 ring-1 ring-ink/[0.05]">
+                  <CategoryIcon category={id} size={28} />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-3">

@@ -40,7 +40,7 @@ export default defineConfig({
       },
       workbox: {
         // everything the app needs to start offline; fonts only in the Latin subsets (Polish included)
-        globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff2}'],
         // the background remover is left out: it is fetched on first use and cached below
         globIgnores: ['**/*cyrillic*', '**/*greek*', '**/*vietnamese*', '**/*math*', '**/*symbols*', '**/cutout.worker-*.js'],
         runtimeCaching: [

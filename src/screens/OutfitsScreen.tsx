@@ -1,10 +1,10 @@
 import { Link } from 'react-router'
-import { Camera, ChevronRight, Plus } from 'lucide-react'
+import { ChevronRight, Plus } from 'lucide-react'
 import { useItems, useOutfits } from '../data'
 import { t } from '../i18n'
-import { Flower } from '../ui/Flower'
 import { ItemThumb } from '../ui/ItemThumb'
 import { TopBar, useBack } from '../ui/TopBar'
+import { UiIcon } from '../ui/UiIcon'
 
 export function OutfitsScreen() {
   const outfits = useOutfits()
@@ -33,12 +33,12 @@ export function OutfitsScreen() {
           to="/scan?mode=outfit"
           className="mb-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-2xl border border-chaber/20 bg-tint-niebo px-4 text-[14.5px] font-semibold text-chaber-ink shadow-2xs transition-[background-color,transform] hover:bg-tint-niebo/80 active:scale-[0.98]"
         >
-          <Camera size={18} aria-hidden="true" />
+          <UiIcon name="scan" size={22} />
           {t('scan.entryOutfit')}
         </Link>
         {outfits && outfits.length === 0 && (
           <div className="card-soft card-stitched flex flex-col items-center px-6 py-10 text-center">
-            <Flower size={44} petal="var(--color-chaber)" inner="var(--color-card)" />
+            <UiIcon name="outfits" size={56} />
             <p className="mt-4 max-w-xs text-muted">{t('outfits.empty')}</p>
           </div>
         )}

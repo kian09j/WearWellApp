@@ -34,8 +34,8 @@ export function CategoryPicker({
               onChange={() => onChange(id)}
               className="peer sr-only"
             />
-            <span className="flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-2xl border border-ink/10 bg-card px-1 py-2 text-center text-[12.5px] leading-tight font-semibold text-ink/80 shadow-2xs transition-[background-color,border-color,color,transform] active:scale-[0.97] peer-checked:border-mak peer-checked:bg-mak-soft peer-checked:text-mak peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak">
-              <CategoryIcon category={id} size={26} />
+            <span className="group flex min-h-[82px] flex-col items-center justify-center gap-1.5 rounded-2xl border border-ink/10 bg-card px-1.5 py-2 text-center text-[12.5px] leading-tight font-semibold text-ink/85 shadow-2xs transition-[background-color,border-color,color,box-shadow,transform] hover:border-ink/20 active:scale-[0.97] peer-checked:border-mak peer-checked:bg-mak-soft peer-checked:text-mak peer-checked:shadow-[0_3px_10px_rgba(201,59,75,0.14)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak">
+              <CategoryIcon category={id} size={36} className="transition-transform duration-150 group-hover:scale-105" />
               {t(`categories.${id}`)}
             </span>
           </label>

@@ -14,8 +14,8 @@ export function CategoryChips({ value, onChange, label }: { value?: CategoryId; 
         {CATEGORIES.map(({ id }) => (
           <label key={id} className="relative shrink-0 cursor-pointer">
             <input type="radio" name={name} checked={value === id} onChange={() => onChange(id)} className="peer sr-only" />
-            <span className="flex min-h-10 items-center gap-1.5 rounded-full border border-ink/12 bg-card px-3.5 text-[13.5px] font-semibold whitespace-nowrap text-ink/80 shadow-2xs transition-[background-color,border-color,color,transform] active:scale-[0.97] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-card peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak">
-              <CategoryIcon category={id} size={18} />
+            <span className="flex min-h-10 items-center gap-2 rounded-full border border-ink/12 bg-card py-1 pr-3.5 pl-2.5 text-[13.5px] font-semibold whitespace-nowrap text-ink/85 shadow-2xs transition-[background-color,border-color,color,box-shadow,transform] active:scale-[0.97] peer-checked:border-mak peer-checked:bg-mak-soft peer-checked:text-mak peer-checked:shadow-[0_3px_10px_rgba(201,59,75,0.14)] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak">
+              <CategoryIcon category={id} size={22} />
               {t(`categories.${id}`)}
             </span>
           </label>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router'
-import { Camera, ListChecks, Plus, Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import type { CategoryId } from '../domain/types'
 import { useItems, useWears } from '../data'
 import { CATEGORIES, isCategoryId } from '../domain/categories'
@@ -10,9 +10,11 @@ import { buildWearIndex, wearStat } from '../domain/wearStats'
 import { moneyRecovered } from '../domain/resale'
 import { formatMoney, t, type TKey } from '../i18n'
 import { Button } from '../ui/Button'
+import { CategoryIcon } from '../ui/CategoryIcon'
 import { WardrobeRail } from '../ui/Flower'
 import { ItemTile } from '../ui/ItemThumb'
 import { Screen } from '../ui/Screen'
+import { UiIcon } from '../ui/UiIcon'
 import { QuickAddSheet } from './QuickAddSheet'
 import { useNudges } from './useNudges'
 
@@ -32,9 +34,10 @@ const SORTS: { id: SortKey; label: TKey }[] = [
 ]
 
 const chip =
-  'flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold whitespace-nowrap shadow-2xs transition-[background-color,border-color,transform] active:scale-[0.97]'
+  'flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold whitespace-nowrap shadow-2xs transition-[background-color,border-color,color,box-shadow,transform] active:scale-[0.97]'
 const chipOff = 'border-ink/10 bg-card text-ink/80 hover:border-ink/25'
 const chipOn = 'border-ink bg-ink text-card'
+const catChipOn = 'border-mak bg-mak-soft text-mak shadow-[0_3px_10px_rgba(201,59,75,0.14)]'
 
 export function WardrobeScreen() {
   const items = useItems()
@@ -99,7 +102,7 @@ export function WardrobeScreen() {
               to="/welcome/count"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-mak px-6 text-[15px] font-semibold text-card shadow-soft hover:bg-mak-strong"
             >
-              <ListChecks size={18} aria-hidden="true" />
+              <UiIcon name="count" size={22} />
               {t('wardrobe.quickCount')}
             </Link>
             <Button variant="ghost" icon={<Plus size={18} aria-hidden="true" />} onClick={() => setAdding(true)}>
@@ -109,7 +112,7 @@ export function WardrobeScreen() {
               to="/scan"
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-ink/12 bg-card px-6 text-[15px] font-semibold shadow-soft hover:border-ink/35"
             >
-              <Camera size={18} aria-hidden="true" />
+              <UiIcon name="scan" size={22} />
               {t('scan.entryWardrobe')}
             </Link>
             <Link to="/import" className="inline-flex min-h-11 items-center justify-center text-[14px] font-semibold text-ink/75 underline underline-offset-4">
@@ -181,8 +184,9 @@ export function WardrobeScreen() {
           type="button"
           aria-pressed={!category}
           onClick={() => set('cat', undefined)}
-          className={`${chip} ${!category ? chipOn : chipOff}`}
+          className={`${chip} pl-2.5 ${!category ? catChipOn : chipOff}`}
         >
+          <UiIcon name="all" size={22} />
           {t('wardrobe.allCategories')}
         </button>
         {presentCategories.map((c) => (
@@ -191,8 +195,9 @@ export function WardrobeScreen() {
             type="button"
             aria-pressed={category === c.id}
             onClick={() => set('cat', category === c.id ? undefined : c.id)}
-            className={`${chip} ${category === c.id ? chipOn : chipOff}`}
+            className={`${chip} pl-2.5 ${category === c.id ? catChipOn : chipOff}`}
           >
+            <CategoryIcon category={c.id} size={22} />
             {t(`categories.${c.id}`)}
           </button>
         ))}

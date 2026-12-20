@@ -66,11 +66,11 @@ export function QuickCountScreen() {
             return (
               <li key={id} className="flex items-center gap-3 py-3">
                 <span
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${
-                    n > 0 ? 'bg-tint-mieta text-koniczyna-ink' : 'bg-sand text-ink/65'
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-[background-color,box-shadow] ${
+                    n > 0 ? 'bg-tint-mieta ring-1 ring-koniczyna/25 shadow-2xs' : 'bg-sand/85'
                   }`}
                 >
-                  <CategoryIcon category={id} size={22} />
+                  <CategoryIcon category={id} size={28} />
                 </span>
                 <span className="min-w-0 flex-1 text-[15px] leading-tight font-semibold">{label}</span>
                 <button

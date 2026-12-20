@@ -31,8 +31,8 @@ interface ItemThumbProps {
   fit?: 'cover' | 'contain'
 }
 
-/** The piece's photo, or its category icon on a wash of its colour when there is none. */
-export function ItemThumb({ item, iconSize = 44, fit = 'cover' }: ItemThumbProps) {
+/** The piece's photo, or its 3D category miniature on a wash of its colour when there is none. */
+export function ItemThumb({ item, iconSize = 58, fit = 'cover' }: ItemThumbProps) {
   const url = usePhotoUrl(item.photoId)
   if (url) {
     return (
@@ -47,8 +47,12 @@ export function ItemThumb({ item, iconSize = 44, fit = 'cover' }: ItemThumbProps
     )
   }
   return (
-    <div className="relative flex h-full w-full items-center justify-center text-ink/55" style={{ background: colourWash(item) }}>
-      <CategoryIcon category={item.category} size={iconSize} strokeWidth={1.4} />
+    <div className="relative flex h-full w-full items-center justify-center p-2" style={{ background: colourWash(item) }}>
+      <CategoryIcon
+        category={item.category}
+        size={iconSize}
+        className="max-h-[82%] max-w-[82%] drop-shadow-[0_6px_10px_rgba(24,26,32,0.14)] transition-transform duration-150 group-hover:scale-105"
+      />
     </div>
   )
 }

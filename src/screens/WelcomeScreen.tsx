@@ -6,11 +6,12 @@ import { pickFile } from '../platform/files'
 import { Button } from '../ui/Button'
 import { Flower, WardrobeRail, Wordmark } from '../ui/Flower'
 import { useToast } from '../ui/Toast'
+import { UiIcon, type UiIconName } from '../ui/UiIcon'
 
-const POINTS: { key: TKey; petal: string; tint: string }[] = [
-  { key: 'welcome.point1', petal: 'var(--color-koniczyna)', tint: 'bg-tint-mieta' },
-  { key: 'welcome.point2', petal: 'var(--color-chaber)', tint: 'bg-tint-niebo' },
-  { key: 'welcome.point3', petal: 'var(--color-slonecznik)', tint: 'bg-tint-maslo' },
+const POINTS: { key: TKey; icon: UiIconName; tint: string }[] = [
+  { key: 'welcome.point1', icon: 'today', tint: 'bg-tint-maslo' },
+  { key: 'welcome.point2', icon: 'stats', tint: 'bg-tint-niebo' },
+  { key: 'welcome.point3', icon: 'buy', tint: 'bg-mak-soft/80' },
 ]
 
 export function WelcomeScreen() {
@@ -63,10 +64,10 @@ export function WelcomeScreen() {
         </h1>
 
         <ul className="card-soft mt-5 divide-y divide-thread/80 px-4 py-1">
-          {POINTS.map(({ key, petal, tint }) => (
+          {POINTS.map(({ key, icon, tint }) => (
             <li key={key} className="flex items-center gap-3.5 py-3 text-[15.5px] leading-snug">
-              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${tint}`} aria-hidden="true">
-                <Flower size={20} petal={petal} inner="var(--color-card)" />
+              <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${tint} ring-1 ring-ink/[0.05]`} aria-hidden="true">
+                <UiIcon name={icon} size={26} />
               </span>
               <span>{t(key)}</span>
             </li>

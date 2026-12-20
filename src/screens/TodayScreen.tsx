@@ -23,6 +23,7 @@ import { LogTile } from '../ui/LogTile'
 import { Screen } from '../ui/Screen'
 import { Sheet } from '../ui/Sheet'
 import { useToast } from '../ui/Toast'
+import { UiIcon } from '../ui/UiIcon'
 import { useToday } from '../ui/useToday'
 import { RediscoveryCard, useSkippedToday } from './RediscoveryCard'
 import { NudgeCard } from './NudgeCard'
@@ -265,13 +266,18 @@ export function TodayScreen() {
               onClick={() => void toggleOutfit(o)}
               className={`${chip} ${allLogged ? 'border-koniczyna bg-tint-mieta text-koniczyna-ink' : 'border-ink/12 bg-card text-ink/85 hover:border-ink/30'}`}
             >
-              {allLogged && <Check size={15} strokeWidth={3} aria-hidden="true" />}
+              {allLogged ? <Check size={15} strokeWidth={3} aria-hidden="true" /> : <UiIcon name="outfits" size={18} />}
               {o.name}
             </button>
           )
         })}
         <Link to="/outfits" className={`${chip} border-dashed border-ink/25 bg-card/50 text-ink/70 hover:border-ink/45`}>
-          {usableOutfits.length > 0 ? t('today.manageOutfits') : (
+          {usableOutfits.length > 0 ? (
+            <>
+              <UiIcon name="outfits" size={18} />
+              {t('today.manageOutfits')}
+            </>
+          ) : (
             <>
               <Plus size={15} aria-hidden="true" />
               {t('today.newOutfit')}

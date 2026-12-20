@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
-import { Camera } from 'lucide-react'
 import type { CategoryId } from '../domain/types'
 import { addItem } from '../data'
 import { t } from '../i18n'
@@ -9,6 +8,7 @@ import { Field, TextInput } from '../ui/fields'
 import { CategoryPicker } from '../ui/pickers'
 import { Sheet } from '../ui/Sheet'
 import { useToast } from '../ui/Toast'
+import { UiIcon } from '../ui/UiIcon'
 
 /** The fastest way in: a category is enough, the name is optional. */
 export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
@@ -62,7 +62,7 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
           }}
           className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-chaber/20 bg-tint-niebo px-4 text-[14.5px] font-semibold text-chaber-ink shadow-2xs transition-[background-color,transform] hover:bg-tint-niebo/80 active:scale-[0.98]"
         >
-          <Camera size={18} aria-hidden="true" />
+          <UiIcon name="scan" size={22} />
           {t('scan.entryQuickAdd')}
         </button>
         <div className="sticky bottom-0 -mx-5 flex flex-col gap-2 bg-paper px-5 pt-2 pb-1">
