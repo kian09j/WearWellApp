@@ -1,25 +1,41 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="1024" height="1024">
-  <!-- WearWell app icon source: the Łowicz-style rosette, sibling of the Polska Picks poppy -->
-  <g fill="#C73E22">
-    <ellipse cx="50" cy="23" rx="11.5" ry="22"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(45 50 50)"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(90 50 50)"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(135 50 50)"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(180 50 50)"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(225 50 50)"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(270 50 50)"/>
-    <ellipse cx="50" cy="23" rx="11.5" ry="22" transform="rotate(315 50 50)"/>
+  <!-- WearWell app icon source: wild poppy emblem matching polskapicks.com -->
+  <g transform="rotate(-14 50 50)">
+    <g transform="rotate(0 50 50)">
+      <path d="M50 50 C30 48 14 30 24 13 C31 2 44 5 50 10 C56 5 69 2 76 13 C86 30 70 48 50 50 Z" fill="#AB2D3C"/>
+      <path d="M50 42 C47 32 42 23 36 17 M50 42 C53 32 58 23 64 17" stroke="#181A20" stroke-opacity="0.14" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(90 50 50)">
+      <path d="M50 50 C30 48 14 30 24 13 C31 2 44 5 50 10 C56 5 69 2 76 13 C86 30 70 48 50 50 Z" fill="#AB2D3C"/>
+      <path d="M50 42 C47 32 42 23 36 17 M50 42 C53 32 58 23 64 17" stroke="#181A20" stroke-opacity="0.14" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(270 50 50)">
+      <path d="M50 50 C30 48 14 30 24 13 C31 2 44 5 50 10 C56 5 69 2 76 13 C86 30 70 48 50 50 Z" fill="#C93B4B"/>
+      <path d="M50 42 C47 32 42 23 36 17 M50 42 C53 32 58 23 64 17" stroke="#181A20" stroke-opacity="0.14" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(180 50 50)">
+      <path d="M50 50 C30 48 14 30 24 13 C31 2 44 5 50 10 C56 5 69 2 76 13 C86 30 70 48 50 50 Z" fill="#C93B4B"/>
+      <path d="M50 42 C47 32 42 23 36 17 M50 42 C53 32 58 23 64 17" stroke="#181A20" stroke-opacity="0.14" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    </g>
   </g>
-  <g fill="#F4BFC6">
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(22.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(67.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(112.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(157.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(202.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(247.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(292.5 50 50)"/>
-    <ellipse cx="50" cy="34" rx="5" ry="9" transform="rotate(337.5 50 50)"/>
-  </g>
-  <circle cx="50" cy="50" r="12" fill="#F2B53A"/>
-  <circle cx="50" cy="50" r="4.5" fill="#C73E22"/>
+  <circle cx="50" cy="50" r="13" fill="#181A20"/>
+  <circle cx="67.5" cy="50" r="2.3" fill="#181A20"/>
+  <circle cx="65.16" cy="58.75" r="2.3" fill="#181A20"/>
+  <circle cx="58.75" cy="65.16" r="2.3" fill="#181A20"/>
+  <circle cx="50" cy="67.5" r="2.3" fill="#181A20"/>
+  <circle cx="41.25" cy="65.16" r="2.3" fill="#181A20"/>
+  <circle cx="34.84" cy="58.75" r="2.3" fill="#181A20"/>
+  <circle cx="32.5" cy="50" r="2.3" fill="#181A20"/>
+  <circle cx="34.84" cy="41.25" r="2.3" fill="#181A20"/>
+  <circle cx="41.25" cy="34.84" r="2.3" fill="#181A20"/>
+  <circle cx="50" cy="32.5" r="2.3" fill="#181A20"/>
+  <circle cx="58.75" cy="34.84" r="2.3" fill="#181A20"/>
+  <circle cx="65.16" cy="41.25" r="2.3" fill="#181A20"/>
+  <circle cx="50" cy="50" r="6.5" fill="#90A375"/>
+  <line x1="50" y1="44.5" x2="50" y2="55.5" stroke="#181A20" stroke-width="1.3" stroke-linecap="round" transform="rotate(0 50 50)"/>
+  <line x1="50" y1="44.5" x2="50" y2="55.5" stroke="#181A20" stroke-width="1.3" stroke-linecap="round" transform="rotate(30 50 50)"/>
+  <line x1="50" y1="44.5" x2="50" y2="55.5" stroke="#181A20" stroke-width="1.3" stroke-linecap="round" transform="rotate(60 50 50)"/>
+  <line x1="50" y1="44.5" x2="50" y2="55.5" stroke="#181A20" stroke-width="1.3" stroke-linecap="round" transform="rotate(90 50 50)"/>
+  <line x1="50" y1="44.5" x2="50" y2="55.5" stroke="#181A20" stroke-width="1.3" stroke-linecap="round" transform="rotate(120 50 50)"/>
+  <line x1="50" y1="44.5" x2="50" y2="55.5" stroke="#181A20" stroke-width="1.3" stroke-linecap="round" transform="rotate(150 50 50)"/>
 </svg>

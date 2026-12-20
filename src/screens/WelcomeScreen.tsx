@@ -48,10 +48,10 @@ export function WelcomeScreen() {
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pt-safe pb-safe">
       <div className="relative flex-1 pt-7">
         <div className="flex items-center justify-between">
-          <Wordmark className="text-[1.75rem]" />
-          <div className="pointer-events-none flex items-center gap-1" aria-hidden="true">
-            <Flower size={26} className="animate-float" petal="var(--color-chaber)" inner="var(--color-card)" />
-            <Flower size={34} className="animate-sway" />
+          <Wordmark className="text-[1.95rem]" />
+          <div className="pointer-events-none flex items-center gap-1.5" aria-hidden="true">
+            <Flower size={32} variant="cornflower" className="animate-float" />
+            <Flower size={40} variant="poppy" className="animate-sway" />
           </div>
         </div>
 
