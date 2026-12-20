@@ -42,8 +42,8 @@ export function WishlistPanel({ item }: { item: Item }) {
 
   return (
     <>
-      <section className={`mt-5 rounded-[22px] p-5 ${cooling.active ? 'bg-tint-bez' : 'bg-tint-mieta'}`} aria-labelledby="cooling-title">
-        <h3 id="cooling-title" className="label-caps">
+      <section className={`card-stitched mt-5 rounded-[24px] p-5 ${cooling.active ? 'bg-tint-bez' : 'bg-tint-mieta'}`} aria-labelledby="cooling-title">
+        <h3 id="cooling-title" className={`label-caps ${cooling.active ? '' : '!text-koniczyna-ink'}`}>
           {t('wishlist.coolingTitle')}
         </h3>
         <p className="mt-1 text-[15px]">

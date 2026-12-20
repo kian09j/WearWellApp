@@ -1,8 +1,8 @@
-import { SCAN_MAX_BASE64, SCAN_MEDIA_TYPES, validateScanResult, type ScanMediaType } from '../src/domain/scan.js'
+import { isScanMode, SCAN_MAX_BASE64, SCAN_MEDIA_TYPES, validateScanResult, type ScanMediaType, type ScanMode } from '../src/domain/scan.js'
 import type { ScanModel } from './claude.js'
 import type { Limiter } from './rateLimit.js'
 
-// POST /api/scan: { image: base64, mediaType, deviceId } -> { items, notes, remaining, limit }
+// POST /api/scan: { image: base64, mediaType, deviceId, mode? } -> { items, notes, remaining, limit }
 // The API key never leaves the server. The photo is passed to Claude and dropped; it is never
 // written anywhere or logged. Each device, each IP address and the whole app get a daily limit.
 
@@ -80,7 +80,9 @@ export async function handleScan(req: Request, deps: ScanDeps): Promise<Response
     return reply(400, { error: 'bad_request' })
   }
 
-  const { image, mediaType, deviceId } = body
+  const { image, mediaType, deviceId, mode: rawMode } = body
+  if (rawMode !== undefined && !isScanMode(rawMode)) return reply(400, { error: 'bad_request' })
+  const mode: ScanMode = rawMode ?? 'shelf'
   if (
     typeof image !== 'string' ||
     image.length < 100 ||
@@ -133,7 +135,7 @@ export async function handleScan(req: Request, deps: ScanDeps): Promise<Response
   }
 
   try {
-    const outcome = await deps.model({ data: image, mediaType: mediaType as ScanMediaType })
+    const outcome = await deps.model({ data: image, mediaType: mediaType as ScanMediaType, mode })
     if (outcome.kind === 'unreadable') return reply(422, { error: 'unreadable' })
     const result = validateScanResult(outcome.json)
     if (!result) return reply(422, { error: 'unreadable' })

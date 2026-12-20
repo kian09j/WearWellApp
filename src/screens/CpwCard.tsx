@@ -3,6 +3,7 @@ import type { DateKey, Item } from '../domain/types'
 import { cpwAfterNextWear, itemCpw, targetProgress } from '../domain/cpw'
 import { useSettings } from '../data'
 import { formatDate, formatMoney, t } from '../i18n'
+import { MeadowSprig } from '../ui/Flower'
 import { ProgressBar } from '../ui/ProgressBar'
 
 /** The piece's cost per wear, what the next wear does, and progress towards the category target. */
@@ -21,8 +22,9 @@ export function CpwCard({ item, wears, lastWorn }: { item: Item; wears: number; 
   const progress = target && item.price ? targetProgress(item.price.amount, wears, target.amount) : undefined
 
   return (
-    <section className="mt-5 rounded-[22px] bg-tint-mieta p-5" aria-labelledby="cpw-title">
-      <h3 id="cpw-title" className="label-caps">
+    <section className="card-stitched relative mt-5 overflow-hidden rounded-[26px] bg-tint-mieta p-5" aria-labelledby="cpw-title">
+      <MeadowSprig size={60} className="pointer-events-none absolute top-1 right-2 opacity-28" />
+      <h3 id="cpw-title" className="label-caps relative !text-koniczyna-ink">
         {t('cpw.title')}
       </h3>
 

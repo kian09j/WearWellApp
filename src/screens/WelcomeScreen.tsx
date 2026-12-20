@@ -4,13 +4,13 @@ import { CURRENCIES, isCurrencyCode } from '../domain/money'
 import { t, type TKey } from '../i18n'
 import { pickFile } from '../platform/files'
 import { Button } from '../ui/Button'
-import { Flower, Wordmark } from '../ui/Flower'
+import { Flower, WardrobeRail, Wordmark } from '../ui/Flower'
 import { useToast } from '../ui/Toast'
 
-const POINTS: { key: TKey; petal: string }[] = [
-  { key: 'welcome.point1', petal: 'var(--color-koniczyna)' },
-  { key: 'welcome.point2', petal: 'var(--color-chaber)' },
-  { key: 'welcome.point3', petal: 'var(--color-slonecznik)' },
+const POINTS: { key: TKey; petal: string; tint: string }[] = [
+  { key: 'welcome.point1', petal: 'var(--color-koniczyna)', tint: 'bg-tint-mieta' },
+  { key: 'welcome.point2', petal: 'var(--color-chaber)', tint: 'bg-tint-niebo' },
+  { key: 'welcome.point3', petal: 'var(--color-slonecznik)', tint: 'bg-tint-maslo' },
 ]
 
 export function WelcomeScreen() {
@@ -45,34 +45,42 @@ export function WelcomeScreen() {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-lg flex-col px-5 pt-safe pb-safe">
-      <div className="relative flex-1 pt-8">
-        <Wordmark className="text-[1.7rem]" />
-        <div className="pointer-events-none absolute top-6 right-0 flex items-start" aria-hidden="true">
-          <Flower size={54} className="translate-y-6" petal="var(--color-chaber)" inner="var(--color-card)" />
-          <Flower size={82} />
+      <div className="relative flex-1 pt-7">
+        <div className="flex items-center justify-between">
+          <Wordmark className="text-[1.75rem]" />
+          <div className="pointer-events-none flex items-center gap-1" aria-hidden="true">
+            <Flower size={26} className="animate-float" petal="var(--color-chaber)" inner="var(--color-card)" />
+            <Flower size={34} className="animate-sway" />
+          </div>
         </div>
 
-        <h1 className="mt-14 text-[2.75rem] leading-[1.02]">
+        <div className="card-soft card-stitched mt-5 overflow-hidden px-4 pt-3 pb-2">
+          <WardrobeRail className="mx-auto w-full max-w-[260px]" />
+        </div>
+
+        <h1 className="mt-6 text-[2.5rem] leading-[1.03]">
           {t('welcome.title')} <span className="wonk text-mak">{t('welcome.titleAccent')}</span>
         </h1>
 
-        <ul className="mt-7 space-y-4">
-          {POINTS.map(({ key, petal }) => (
-            <li key={key} className="flex items-start gap-3 text-[16.5px] leading-snug">
-              <Flower size={22} petal={petal} inner="var(--color-card)" className="mt-0.5 shrink-0" />
-              {t(key)}
+        <ul className="card-soft mt-5 divide-y divide-thread/80 px-4 py-1">
+          {POINTS.map(({ key, petal, tint }) => (
+            <li key={key} className="flex items-center gap-3.5 py-3 text-[15.5px] leading-snug">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full ${tint}`} aria-hidden="true">
+                <Flower size={20} petal={petal} inner="var(--color-card)" />
+              </span>
+              <span>{t(key)}</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="flex flex-col gap-2 pt-8 pb-6">
-        <label className="mb-2 flex items-center justify-center gap-2 text-[14px] text-muted">
+      <div className="flex flex-col gap-2 pt-6 pb-6">
+        <label className="mb-1.5 flex items-center justify-center gap-2 text-[14px] text-muted">
           {t('welcome.currency')}
           <select
             value={settings?.currency ?? 'PLN'}
             onChange={(e) => isCurrencyCode(e.target.value) && void updateSettings({ currency: e.target.value })}
-            className="min-h-10 rounded-full border-[1.5px] border-ink/15 bg-card px-3 font-semibold text-ink"
+            className="min-h-10 rounded-full border border-ink/15 bg-card px-3.5 font-semibold text-ink shadow-soft"
           >
             {CURRENCIES.map((c) => (
               <option key={c} value={c}>
@@ -83,7 +91,7 @@ export function WelcomeScreen() {
         </label>
         <Link
           to="/welcome/count"
-          className="inline-flex min-h-13 items-center justify-center rounded-full bg-mak px-6 text-[16px] font-semibold text-card shadow-[0_10px_22px_-12px_rgb(199_62_34/0.9)] hover:bg-mak-strong"
+          className="inline-flex min-h-13 items-center justify-center rounded-full bg-mak px-6 text-[16px] font-semibold text-card shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_12px_24px_-12px_rgb(201_59_75/0.75)] transition-[background-color,transform] hover:bg-mak-strong active:scale-[0.98]"
         >
           {t('welcome.start')}
         </Link>
@@ -93,16 +101,22 @@ export function WelcomeScreen() {
         <Button variant="quiet" onClick={startEmpty}>
           {t('welcome.empty')}
         </Button>
-        <Link to="/scan" className="mt-1 text-center text-[14px] font-semibold text-ink/75 underline underline-offset-4">
-          {t('scan.entryWelcome')}
-        </Link>
-        <Link to="/import" className="text-center text-[14px] font-semibold text-ink/75 underline underline-offset-4">
-          {t('welcome.importCsv')}
-        </Link>
-        <button type="button" onClick={() => void restore()} className="text-center text-[14px] font-semibold text-ink/75 underline underline-offset-4">
-          {t('welcome.restoreBackup')}
-        </button>
-        <p className="mt-2 text-center text-[13px] text-muted">{t('welcome.privacy')}</p>
+        <div className="mt-1 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[13.5px]">
+          <Link to="/scan" className="min-h-10 inline-flex items-center font-semibold text-ink/75 underline decoration-ink/25 underline-offset-4 hover:text-ink">
+            {t('scan.entryWelcome')}
+          </Link>
+          <Link to="/import" className="min-h-10 inline-flex items-center font-semibold text-ink/75 underline decoration-ink/25 underline-offset-4 hover:text-ink">
+            {t('welcome.importCsv')}
+          </Link>
+          <button
+            type="button"
+            onClick={() => void restore()}
+            className="min-h-10 inline-flex cursor-pointer items-center font-semibold text-ink/75 underline decoration-ink/25 underline-offset-4 hover:text-ink"
+          >
+            {t('welcome.restoreBackup')}
+          </button>
+        </div>
+        <p className="mt-1 text-center text-[13px] text-muted">{t('welcome.privacy')}</p>
       </div>
     </div>
   )

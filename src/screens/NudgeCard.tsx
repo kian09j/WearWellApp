@@ -64,16 +64,24 @@ export function NudgeCard({ nudge, today, showThumb = true }: { nudge: Nudge; to
   const sell = () => navigate(`/item/${item.id}/sell`)
 
   return (
-    <section className={`rounded-[24px] p-4 ${stage === 3 ? 'bg-tint-maslo' : 'bg-tint-bez'}`} aria-labelledby={`nudge-${item.id}`}>
-      <div className="flex gap-4">
+    <section
+      className={`card-stitched group relative overflow-hidden rounded-[26px] p-4.5 ${stage === 3 ? 'bg-tint-maslo' : 'bg-tint-bez'}`}
+      aria-labelledby={`nudge-${item.id}`}
+    >
+      <div className="relative flex gap-4">
         {showThumb && (
-          <Link to={`/item/${item.id}`} className="h-[92px] w-[74px] shrink-0 overflow-hidden rounded-2xl bg-card shadow-sm" tabIndex={-1} aria-hidden="true">
+          <Link
+            to={`/item/${item.id}`}
+            className="h-[94px] w-[76px] shrink-0 rotate-1 overflow-hidden rounded-[18px] border-2 border-card bg-card shadow-soft transition-transform duration-200 group-hover:rotate-0"
+            tabIndex={-1}
+            aria-hidden="true"
+          >
             <ItemThumb item={item} iconSize={32} />
           </Link>
         )}
         <div className="min-w-0">
           <p className="label-caps">{t(copy.eyebrow)}</p>
-          <h2 id={`nudge-${item.id}`} className="mt-0.5 text-[1.25rem] leading-tight">
+          <h2 id={`nudge-${item.id}`} className="mt-0.5 text-[1.28rem] leading-tight">
             {showThumb ? (
               <Link to={`/item/${item.id}`} className="hover:underline">
                 {t(copy.title, { name: item.name })}
@@ -88,7 +96,7 @@ export function NudgeCard({ nudge, today, showThumb = true }: { nudge: Nudge; to
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-1">
+      <div className="relative mt-3.5 flex flex-wrap items-center gap-1.5">
         {stage === 1 && (
           <>
             <Button className="min-h-11 flex-1 px-4" onClick={wear}>

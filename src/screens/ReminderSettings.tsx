@@ -50,7 +50,7 @@ export function ReminderSettings({ settings }: { settings: Settings }) {
             type="time"
             value={time}
             onChange={(e) => e.target.value && void apply({ enabled: true, time: e.target.value })}
-            className="min-h-11 rounded-xl border-[1.5px] border-ink/15 bg-paper px-3 text-[16px] focus:border-mak focus:outline-none"
+            className="min-h-11 rounded-xl border border-ink/15 bg-paper px-3 text-[16px] transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
           />
         </label>
       )}

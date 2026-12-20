@@ -36,7 +36,7 @@ export function ConfirmDialog({ open, title, children, confirmLabel, onConfirm, 
         onCancel()
       }}
       aria-labelledby={titleId}
-      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-[28px] bg-card p-6 text-ink shadow-lift"
+      className="m-auto w-[calc(100%-2rem)] max-w-sm rounded-[24px] border border-ink/[0.08] bg-card p-6 text-ink shadow-lift"
     >
       <h2 id={titleId} className="text-[1.6rem] leading-tight">
         {title}

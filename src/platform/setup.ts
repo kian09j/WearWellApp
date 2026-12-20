@@ -15,7 +15,7 @@ export async function setupPlatform(): Promise<void> {
 
   // dark text on the paper-coloured status bar
   void StatusBar.setStyle({ style: Style.Light }).catch(() => {})
-  void StatusBar.setBackgroundColor({ color: '#fbf6ec' }).catch(() => {})
+  void StatusBar.setBackgroundColor({ color: '#fafbfd' }).catch(() => {})
 
   // Android back button: go back inside the app, leave it from the first screen
   void App.addListener('backButton', ({ canGoBack }) => {

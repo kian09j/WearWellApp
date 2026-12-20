@@ -34,13 +34,13 @@ export function BackupReminderCard({ settings, today }: { settings: Settings; to
   }
 
   return (
-    <section className="rounded-[24px] bg-tint-mieta p-4" aria-labelledby="backup-reminder">
+    <section className="card-stitched rounded-[24px] bg-tint-mieta p-4.5" aria-labelledby="backup-reminder">
       <div className="flex gap-4">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-card text-ink/70" aria-hidden="true">
-          <Download size={22} />
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink/[0.06] bg-card text-koniczyna-ink shadow-2xs" aria-hidden="true">
+          <Download size={21} />
         </span>
         <div className="min-w-0">
-          <p className="label-caps">{t('backupReminder.eyebrow')}</p>
+          <p className="label-caps !text-koniczyna-ink">{t('backupReminder.eyebrow')}</p>
           <h2 id="backup-reminder" className="mt-0.5 text-[1.25rem] leading-tight">
             {last ? t('backupReminder.titleAgain') : t('backupReminder.titleFirst')}
           </h2>
@@ -49,7 +49,7 @@ export function BackupReminderCard({ settings, today }: { settings: Settings; to
           </p>
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-1">
+      <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
         <Button className="min-h-11 flex-1 px-4" disabled={saving} onClick={() => void save()}>
           {t('backupReminder.save')}
         </Button>

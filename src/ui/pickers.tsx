@@ -34,7 +34,7 @@ export function CategoryPicker({
               onChange={() => onChange(id)}
               className="peer sr-only"
             />
-            <span className="flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-2xl border-[1.5px] border-ink/10 bg-card px-1 py-2 text-center text-[12.5px] leading-tight font-semibold text-ink/80 transition-colors peer-checked:border-mak peer-checked:bg-mak-soft peer-checked:text-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak">
+            <span className="flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-2xl border border-ink/10 bg-card px-1 py-2 text-center text-[12.5px] leading-tight font-semibold text-ink/80 shadow-2xs transition-[background-color,border-color,color,transform] active:scale-[0.97] peer-checked:border-mak peer-checked:bg-mak-soft peer-checked:text-mak peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak">
               <CategoryIcon category={id} size={26} />
               {t(`categories.${id}`)}
             </span>
@@ -77,7 +77,7 @@ export function ColourPicker({
               />
               <span className="sr-only">{id ? t(`colours.${id}`) : t('colours.none')}</span>
               <span
-                className="relative flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-ink/20 transition-shadow peer-checked:ring-[3px] peer-checked:ring-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full ring-1 ring-ink/18 transition-[box-shadow,transform] active:scale-95 peer-checked:ring-[2.5px] peer-checked:ring-ink peer-checked:ring-offset-2 peer-checked:ring-offset-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak"
                 style={{ background: def?.hex ?? 'var(--color-card)' }}
                 aria-hidden="true"
               >
@@ -114,7 +114,7 @@ export function SeasonPicker({
     onChange(next.length === 4 ? [] : SEASONS.filter((x) => next.includes(x)))
   }
   const chip =
-    'flex min-h-11 cursor-pointer items-center rounded-full border-[1.5px] border-ink/12 bg-card px-4 text-[14px] font-semibold text-ink/80 peer-checked:border-ink peer-checked:bg-ink peer-checked:text-card peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak'
+    'flex min-h-10 cursor-pointer items-center rounded-full border border-ink/12 bg-card px-4 text-[13.5px] font-semibold text-ink/80 shadow-2xs transition-[background-color,border-color,color,transform] active:scale-[0.97] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-card peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-mak'
   return (
     <fieldset>
       <legend className="font-semibold">{label}</legend>

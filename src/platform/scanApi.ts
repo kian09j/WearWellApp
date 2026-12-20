@@ -1,6 +1,6 @@
 import type { NewPhoto } from '../data'
 import { bytesToBase64 } from '../data/backup'
-import { validateScanResult, type ScanResult } from '../domain/scan'
+import { validateScanResult, type ScanMode, type ScanResult } from '../domain/scan'
 import { isNative } from './native'
 
 // Talks to the scan function (api/scan.ts). On the web it's the same site; the native apps call
@@ -27,7 +27,7 @@ export interface ScanResponse extends ScanResult {
 const isOffline = () => navigator.onLine === false
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? v : undefined)
 
-export async function scanPhoto(photo: NewPhoto, deviceId: string): Promise<ScanResponse> {
+export async function scanPhoto(photo: NewPhoto, deviceId: string, mode: ScanMode = 'shelf'): Promise<ScanResponse> {
   if (isOffline()) throw new ScanError('offline')
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 75_000)
@@ -36,7 +36,7 @@ export async function scanPhoto(photo: NewPhoto, deviceId: string): Promise<Scan
     res = await fetch(SCAN_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: bytesToBase64(photo.bytes), mediaType: photo.type, deviceId }),
+      body: JSON.stringify({ image: bytesToBase64(photo.bytes), mediaType: photo.type, deviceId, mode }),
       signal: controller.signal,
     })
   } catch {

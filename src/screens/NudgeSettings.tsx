@@ -60,29 +60,32 @@ export function NudgeSettings({ settings }: { settings: Settings }) {
           noValidate
         >
           <div className="flex flex-col gap-3">
-            {STAGES.map(({ key, label }, i) => (
-              <label key={key} className="flex items-center justify-between gap-3">
-                <span className="flex items-center gap-2.5 text-[15px]">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sand text-[12px] font-bold" aria-hidden="true">
-                    {i + 1}
+            {STAGES.map(({ key, label }, i) => {
+              const badge = ['bg-tint-maslo text-ink', 'bg-tint-roz text-ink', 'bg-tint-niebo text-ink'][i] ?? 'bg-sand text-ink'
+              return (
+                <label key={key} className="flex items-center justify-between gap-3">
+                  <span className="flex items-center gap-2.5 text-[15px]">
+                    <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[12px] font-semibold ${badge}`} aria-hidden="true">
+                      {i + 1}
+                    </span>
+                    {t(label)}
                   </span>
-                  {t(label)}
-                </span>
-                <span className="flex shrink-0 items-center gap-2">
-                  <input
-                    type="number"
-                    inputMode="numeric"
-                    min={THRESHOLD_MIN}
-                    max={THRESHOLD_MAX}
-                    value={days[key]}
-                    onChange={(e) => setDays((d) => ({ ...d, [key]: e.target.value }))}
-                    aria-describedby="nudge-unit"
-                    aria-invalid={error || undefined}
-                    className="min-h-11 w-[4.5rem] rounded-xl border-[1.5px] border-ink/15 bg-paper px-2 text-center text-[16px] tabular-nums focus:border-mak focus:outline-none aria-[invalid=true]:border-mak"
-                  />
-                </span>
-              </label>
-            ))}
+                  <span className="flex shrink-0 items-center gap-2">
+                    <input
+                      type="number"
+                      inputMode="numeric"
+                      min={THRESHOLD_MIN}
+                      max={THRESHOLD_MAX}
+                      value={days[key]}
+                      onChange={(e) => setDays((d) => ({ ...d, [key]: e.target.value }))}
+                      aria-describedby="nudge-unit"
+                      aria-invalid={error || undefined}
+                      className="min-h-11 w-[4.5rem] rounded-xl border border-ink/15 bg-paper px-2 text-center text-[16px] tabular-nums transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none aria-[invalid=true]:border-mak"
+                    />
+                  </span>
+                </label>
+              )
+            })}
           </div>
           <p id="nudge-unit" className="mt-2 text-right text-[13px] text-muted">
             {t('settings.daysUnit')}

@@ -18,7 +18,7 @@ import { canAddToHomeScreen } from '../platform/homeScreen'
 import { testingReminders } from '../platform/preview'
 import { Button } from '../ui/Button'
 import { Field, TextInput } from '../ui/fields'
-import { Flower } from '../ui/Flower'
+import { Flower, WardrobeRail } from '../ui/Flower'
 import { LogTile } from '../ui/LogTile'
 import { Screen } from '../ui/Screen'
 import { Sheet } from '../ui/Sheet'
@@ -43,16 +43,18 @@ function StreakChip({ days, today }: { days: ReadonlySet<DateKey>; today: DateKe
   const message = streakMessage(days, today)
   if (message.kind === 'none') return null
   return (
-    <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full bg-tint-maslo py-1.5 pr-4 pl-2 text-[14px]">
-      <Flower size={22} petal="var(--color-slonecznik)" inner="var(--color-card)" center="var(--color-mak)" />
+    <p className="mb-5 inline-flex max-w-full items-center gap-2.5 rounded-full border border-slonecznik/45 bg-tint-maslo py-1.5 pr-4 pl-2 text-[13.5px] shadow-xs">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-card shadow-2xs" aria-hidden="true">
+        <Flower size={20} className="animate-sway" petal="var(--color-slonecznik)" inner="var(--color-card)" center="var(--color-mak)" />
+      </span>
       {message.kind === 'streak' ? (
         <span>
-          <span className="font-semibold">{t('today.streak', { count: message.length })}</span>
+          <span className="font-semibold text-ink">{t('today.streak', { count: message.length })}</span>
           {!message.includesToday && <span className="text-ink/70">, {t('today.streakNext', { next: message.length + 1 })}</span>}
         </span>
       ) : (
         <span>
-          <span className="font-semibold">{t('today.monthDays', { count: message.days })}</span>
+          <span className="font-semibold text-ink">{t('today.monthDays', { count: message.days })}</span>
           {message.best >= 2 && <span className="text-ink/70"> · {t('today.bestStreak', { count: message.best })}</span>}
         </span>
       )}
@@ -64,17 +66,17 @@ function DateSwitcher({ date, today, onChange }: { date: DateKey; today: DateKey
   const input = useRef<HTMLInputElement>(null)
   const label =
     date === today ? t('today.todayLabel') : date === addDays(today, -1) ? t('today.yesterdayLabel') : formatDate(date, 'weekdayShort')
-  const arrow = 'flex h-11 w-11 items-center justify-center rounded-full hover:bg-sand disabled:opacity-25'
+  const arrow = 'flex h-10 w-10 cursor-pointer items-center justify-center rounded-full text-ink/75 transition-colors hover:bg-sand hover:text-ink disabled:cursor-default disabled:opacity-25'
   return (
-    <div className="flex items-center justify-between rounded-full bg-card p-1 shadow-soft">
+    <div className="flex items-center justify-between rounded-full border border-ink/[0.07] bg-card p-1 shadow-soft">
       <button type="button" className={arrow} onClick={() => onChange(addDays(date, -1))} aria-label={t('today.prevDay')}>
-        <ChevronLeft size={22} aria-hidden="true" />
+        <ChevronLeft size={20} aria-hidden="true" />
       </button>
       <button
         type="button"
         onClick={() => (input.current?.showPicker ? input.current.showPicker() : input.current?.focus())}
         aria-label={t('today.pickDate', { date: formatDate(date, 'weekday') })}
-        className="relative min-h-11 flex-1 rounded-full px-3 text-[15px] font-semibold hover:bg-sand"
+        className="relative min-h-10 flex-1 cursor-pointer rounded-full px-3 text-[15px] font-semibold text-ink transition-colors hover:bg-sand/75"
       >
         {label}
         <input
@@ -89,14 +91,14 @@ function DateSwitcher({ date, today, onChange }: { date: DateKey; today: DateKey
         />
       </button>
       <button type="button" className={arrow} onClick={() => onChange(addDays(date, 1))} disabled={date >= today} aria-label={t('today.nextDay')}>
-        <ChevronRight size={22} aria-hidden="true" />
+        <ChevronRight size={20} aria-hidden="true" />
       </button>
     </div>
   )
 }
 
 const chip =
-  'inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border-[1.5px] px-4 text-[14px] font-semibold whitespace-nowrap transition-colors disabled:opacity-40'
+  'inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-semibold whitespace-nowrap shadow-2xs transition-[background-color,border-color,transform] active:scale-[0.97] disabled:cursor-default disabled:opacity-40'
 
 export function TodayScreen() {
   const items = useItems()
@@ -161,14 +163,14 @@ export function TodayScreen() {
   if (wearable.length === 0) {
     return (
       <Screen eyebrow={formatDate(today, 'weekday')} title={greeting()}>
-        <section className="card-soft flex flex-col items-center px-6 py-10 text-center">
-          <Flower size={72} />
-          <h2 className="mt-5 text-[1.7rem] leading-tight">{t('today.emptyTitle')}</h2>
+        <section className="card-soft card-stitched flex flex-col items-center px-6 py-8 text-center">
+          <WardrobeRail className="w-full max-w-[240px]" />
+          <h2 className="mt-4 text-[1.7rem] leading-tight">{t('today.emptyTitle')}</h2>
           <p className="mt-2 max-w-xs text-muted">{t('today.emptyBody')}</p>
           <div className="mt-6 flex w-full max-w-xs flex-col gap-2">
             <Link
               to="/welcome/count"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-mak px-6 text-[15px] font-semibold text-card hover:bg-mak-strong"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-mak px-6 text-[15px] font-semibold text-card shadow-soft hover:bg-mak-strong"
             >
               <ListChecks size={18} aria-hidden="true" />
               {t('today.quickCount')}
@@ -225,15 +227,21 @@ export function TodayScreen() {
 
       <DateSwitcher date={date} today={today} onChange={setDate} />
       {!isToday && (
-        <button type="button" onClick={() => setDate(today)} className="mt-2 min-h-10 px-1 text-[14px] font-semibold text-mak underline underline-offset-4">
+        <button type="button" onClick={() => setDate(today)} className="mt-2 min-h-10 cursor-pointer px-1 text-[14px] font-semibold text-mak underline underline-offset-4">
           {t('today.backToToday')}
         </button>
       )}
 
-      <h2 className="mt-6 text-[1.55rem] leading-tight">{isToday ? t('today.question') : t('today.questionPast')}</h2>
-      <p className="mt-1 min-h-5 text-[14px] text-muted" aria-live="polite">
-        {loggedList.length > 0 && t('today.logged', { count: loggedList.length })}
-      </p>
+      <div className="mt-6 flex items-end justify-between gap-3">
+        <h2 className="text-[1.55rem] leading-tight">{isToday ? t('today.question') : t('today.questionPast')}</h2>
+        <p className="shrink-0" aria-live="polite">
+          {loggedList.length > 0 && (
+            <span className="inline-flex items-center rounded-full bg-tint-mieta px-2.5 py-0.5 text-[12.5px] font-semibold text-koniczyna-ink">
+              {t('today.logged', { count: loggedList.length })}
+            </span>
+          )}
+        </p>
+      </div>
 
       <div className="-mx-4 mt-3 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
         {same.length > 0 && (
@@ -243,7 +251,7 @@ export function TodayScreen() {
             onClick={() => void logGroup(same, t('today.logged', { count: sameMissing.length }))}
             className={`${chip} border-ink bg-ink text-card`}
           >
-            <Repeat size={16} aria-hidden="true" />
+            <Repeat size={15} aria-hidden="true" />
             {sameMissing.length === 0 ? t('today.alreadyLogged') : isToday ? t('today.sameAsYesterday') : t('today.sameAsDayBefore')}
           </button>
         )}
@@ -257,15 +265,15 @@ export function TodayScreen() {
               onClick={() => void toggleOutfit(o)}
               className={`${chip} ${allLogged ? 'border-koniczyna bg-tint-mieta text-koniczyna-ink' : 'border-ink/12 bg-card text-ink/85 hover:border-ink/30'}`}
             >
-              {allLogged && <Check size={16} strokeWidth={3} aria-hidden="true" />}
+              {allLogged && <Check size={15} strokeWidth={3} aria-hidden="true" />}
               {o.name}
             </button>
           )
         })}
-        <Link to="/outfits" className={`${chip} border-dashed border-ink/25 text-ink/70 hover:border-ink/45`}>
+        <Link to="/outfits" className={`${chip} border-dashed border-ink/25 bg-card/50 text-ink/70 hover:border-ink/45`}>
           {usableOutfits.length > 0 ? t('today.manageOutfits') : (
             <>
-              <Plus size={16} aria-hidden="true" />
+              <Plus size={15} aria-hidden="true" />
               {t('today.newOutfit')}
             </>
           )}
@@ -281,7 +289,7 @@ export function TodayScreen() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('today.findPiece')}
             aria-label={t('today.findPiece')}
-            className="min-h-12 w-full rounded-full border-[1.5px] border-ink/35 bg-card pr-4 pl-11 text-[16px] placeholder:text-ink/60 focus:border-mak focus:outline-none"
+            className="min-h-12 w-full rounded-full border border-ink/20 bg-card pr-4 pl-11 text-[16px] shadow-soft placeholder:text-ink/50 focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
           />
         </div>
       )}

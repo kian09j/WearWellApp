@@ -70,46 +70,54 @@ export function ItemDetailScreen() {
               aria-pressed={item.favourite}
               aria-label={item.favourite ? t('item.removeFromFavourites') : t('item.addToFavourites')}
               onClick={() => void updateItem(item.id, { favourite: !item.favourite })}
-              className={`flex h-12 w-12 items-center justify-center rounded-full hover:bg-sand ${item.favourite ? 'text-mak' : 'text-ink/70'}`}
+              className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-ink/[0.08] bg-card shadow-2xs transition-[background-color,transform] hover:bg-sand/60 active:scale-95 ${
+                item.favourite ? 'text-mak' : 'text-ink/70'
+              }`}
             >
-              <Heart size={22} fill={item.favourite ? 'currentColor' : 'none'} aria-hidden="true" />
+              <Heart size={19} fill={item.favourite ? 'currentColor' : 'none'} aria-hidden="true" />
             </button>
             <Link
               to={`/item/${item.id}/edit`}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-semibold text-card hover:bg-ink/85"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-ink px-4 text-[14px] font-semibold text-card shadow-soft transition-[background-color,transform] hover:bg-ink/85 active:scale-[0.97]"
             >
-              <Pencil size={15} aria-hidden="true" />
+              <Pencil size={14} aria-hidden="true" />
               {t('common.edit')}
             </Link>
           </>
         }
       />
 
-      <div className="mx-auto max-w-lg px-4 pb-10">
-        <div className="mx-auto aspect-[4/5] max-h-[52dvh] overflow-hidden rounded-[28px] bg-sand shadow-soft">
-          <ItemThumb item={item} fit="contain" iconSize={96} />
+      <div className="mx-auto max-w-lg px-4 pt-2 pb-10">
+        <div className="card-soft mx-auto aspect-[4/5] max-h-[50dvh] p-2.5">
+          <div className="h-full w-full overflow-hidden rounded-[16px] bg-sand/50">
+            <ItemThumb item={item} fit="contain" iconSize={96} />
+          </div>
         </div>
 
-        <h2 className="mt-5 text-[2rem] leading-[1.08]">{item.name}</h2>
-        <p className="mt-1 flex items-center gap-2 text-muted">
-          {t(`categories.${item.category}`)}
+        <h2 className="mt-5 text-[2rem] leading-[1.06]">{item.name}</h2>
+        <div className="mt-2 flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center rounded-full border border-ink/[0.07] bg-card px-3 py-1 text-[13px] font-semibold text-ink/80 shadow-2xs">
+            {t(`categories.${item.category}`)}
+          </span>
           {item.colour && (
-            <>
-              <span aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-ink/[0.07] bg-card px-3 py-1 text-[13px] font-semibold text-ink/80 shadow-2xs">
               <ColourDot item={item} size={12} />
               {t(`colours.${item.colour}`)}
-            </>
+            </span>
           )}
-        </p>
-
-        {item.kind === 'wishlist' && <p className="mt-3 inline-block rounded-full bg-tint-bez px-3 py-1 text-[13px] font-semibold">{t('wishlist.badge')}</p>}
+          {item.kind === 'wishlist' && (
+            <span className="inline-flex items-center rounded-full bg-tint-bez px-3 py-1 text-[13px] font-semibold text-ink">
+              {t('wishlist.badge')}
+            </span>
+          )}
+        </div>
 
         {item.placeholder && item.kind === 'owned' && (
-          <div className="mt-5 rounded-[22px] bg-tint-maslo p-5">
+          <div className="card-stitched mt-5 rounded-[22px] bg-tint-maslo p-5">
             <p className="text-[15px] text-ink/85">{t('item.placeholderHint')}</p>
             <Link
               to={`/item/${item.id}/edit`}
-              className="mt-3 inline-flex min-h-11 items-center rounded-full bg-card px-5 text-[14px] font-semibold shadow-sm"
+              className="mt-3 inline-flex min-h-11 items-center rounded-full border border-ink/10 bg-card px-5 text-[14px] font-semibold shadow-soft transition-transform active:scale-[0.98]"
             >
               {t('item.addDetails')}
             </Link>
@@ -142,7 +150,7 @@ export function ItemDetailScreen() {
         {item.kind === 'owned' && item.status !== 'donated' && (
           <Link
             to={`/item/${item.id}/sell`}
-            className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-ink/15 bg-card text-[15px] font-semibold hover:border-ink/45"
+            className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-ink/12 bg-card text-[15px] font-semibold shadow-soft transition-[border-color,transform] hover:border-ink/30 active:scale-[0.98]"
           >
             <Tag size={17} aria-hidden="true" />
             {t('item.sellOnVinted')}
@@ -153,8 +161,8 @@ export function ItemDetailScreen() {
 
         {item.notes && (
           <section className="mt-5">
-            <h3 className="label-caps mb-2">{t('item.notes')}</h3>
-            <p className="whitespace-pre-line text-[15px] leading-relaxed">{item.notes}</p>
+            <h3 className="label-caps mb-2 px-1">{t('item.notes')}</h3>
+            <p className="card-soft whitespace-pre-line px-5 py-4 text-[15px] leading-relaxed">{item.notes}</p>
           </section>
         )}
 

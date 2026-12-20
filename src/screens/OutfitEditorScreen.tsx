@@ -118,7 +118,7 @@ function Editor({ outfit, items, count }: { outfit?: Outfit; items: Item[]; coun
               onChange={(e) => setQuery(e.target.value)}
               placeholder={t('today.findPiece')}
               aria-label={t('today.findPiece')}
-              className="min-h-12 w-full rounded-full border-[1.5px] border-ink/35 bg-card pr-4 pl-11 text-[16px] placeholder:text-ink/60 focus:border-mak focus:outline-none"
+              className="min-h-12 w-full rounded-full border border-ink/18 bg-card pr-4 pl-11 text-[16px] shadow-soft placeholder:text-ink/50 focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
             />
           </div>
           <ul className="grid grid-cols-3 gap-x-3 gap-y-4">
@@ -130,7 +130,7 @@ function Editor({ outfit, items, count }: { outfit?: Outfit; items: Item[]; coun
           </ul>
         </fieldset>
 
-        <div className="fixed inset-x-0 bottom-0 z-10 border-t border-thread bg-paper/95 pb-safe backdrop-blur-sm">
+        <div className="fixed inset-x-0 bottom-0 z-10 border-t border-thread/80 bg-paper/92 pb-safe backdrop-blur-md">
           <div className="mx-auto max-w-lg px-4 py-3">
             <Button type="submit" block disabled={!valid}>
               {t('outfits.save')}

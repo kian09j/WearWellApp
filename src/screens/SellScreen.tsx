@@ -86,20 +86,20 @@ function Seller({ item, settings }: { item: Item; settings: Settings }) {
   return (
     <>
       <TopBar title={t('sell.title')} onBack={back} />
-      <div className="mx-auto flex max-w-lg flex-col gap-5 px-4 pb-12">
-        <div className="flex items-center gap-4">
-          <div className="h-20 w-16 shrink-0 overflow-hidden rounded-2xl bg-card shadow-soft">
+      <div className="mx-auto flex max-w-lg flex-col gap-5 px-4 pt-2 pb-12">
+        <div className="card-soft flex items-center gap-4 p-3.5">
+          <div className="h-20 w-16 shrink-0 overflow-hidden rounded-[14px] border border-ink/[0.06] bg-sand/50">
             <ItemThumb item={item} iconSize={28} />
           </div>
           <div className="min-w-0">
-            <h2 className="text-[1.5rem] leading-tight">{item.name}</h2>
-            <p className="text-[14px] text-muted">{t('sell.statusNow', { status: t(`statuses.${item.status}`) })}</p>
+            <h2 className="text-[1.45rem] leading-tight">{item.name}</h2>
+            <p className="mt-0.5 text-[13.5px] text-muted">{t('sell.statusNow', { status: t(`statuses.${item.status}`) })}</p>
           </div>
         </div>
 
         {item.status === 'sold' ? (
-          <section className="rounded-[24px] bg-tint-mieta p-5">
-            <p className="text-[15px] font-semibold">
+          <section className="card-stitched rounded-[24px] bg-tint-mieta p-5">
+            <p className="text-[15px] font-semibold text-koniczyna-ink">
               {item.sale ? t('sell.soldOn', { amount: formatMoney(item.sale), date: formatDate(item.sale.date) }) : t('sell.soldNoPrice')}
             </p>
             {recovered && <p className="mt-1 text-[14px] text-ink/75">{t('sell.recovered', { amount: formatMoney({ amount: recovered.amount, currency: item.sale?.currency ?? settings.currency }) })}</p>}
@@ -108,13 +108,13 @@ function Seller({ item, settings }: { item: Item; settings: Settings }) {
             </Button>
           </section>
         ) : (
-          <section className="rounded-[24px] bg-tint-maslo p-5" aria-labelledby="suggestion">
+          <section className="card-stitched rounded-[24px] bg-tint-maslo p-5" aria-labelledby="suggestion">
             <h3 id="suggestion" className="label-caps">
               {t('sell.suggestion')}
             </h3>
             {suggestion ? (
               <>
-                <p className="mt-1 font-display text-[2.1rem] leading-tight lining-nums">
+                <p className="mt-1.5 font-display text-[2.1rem] leading-tight lining-nums">
                   {t('sell.range', { low: formatMoney(suggestion.low), high: formatMoney(suggestion.high) })}
                 </p>
                 <p className="mt-2 text-[14px] leading-snug text-ink/75">{t('sell.basedOn', { price: formatMoney(item.price!) })}</p>
@@ -137,11 +137,11 @@ function Seller({ item, settings }: { item: Item; settings: Settings }) {
 
         <fieldset>
           <legend className="mb-2 font-semibold">{t('sell.language')}</legend>
-          <div className="grid grid-cols-2 gap-1 rounded-full bg-sand p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-full border border-ink/[0.06] bg-sand/85 p-1">
             {(['pl', 'en'] as const).map((l) => (
               <label key={l} className="cursor-pointer">
                 <input type="radio" name="lang" checked={lang === l} onChange={() => chooseLanguage(l)} className="peer sr-only" />
-                <span className="flex min-h-10 items-center justify-center rounded-full text-[14px] font-semibold text-ink/70 peer-checked:bg-card peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:outline-2 peer-focus-visible:outline-mak">
+                <span className="flex min-h-10 items-center justify-center rounded-full text-[14px] font-semibold text-ink/70 transition-[background-color,color,box-shadow] peer-checked:bg-card peer-checked:text-ink peer-checked:shadow-soft peer-focus-visible:outline-2 peer-focus-visible:outline-mak">
                   {l === 'pl' ? t('sell.polish') : t('sell.english')}
                 </span>
               </label>

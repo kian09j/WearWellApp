@@ -147,15 +147,20 @@ export function BeforeYouBuyScreen() {
         {!ready ? (
           <p className="mt-5 px-1 text-[14px] text-muted">{t('beforeYouBuy.fillIn')}</p>
         ) : (
-          <section className="mt-5 rounded-[28px] bg-tint-mieta p-5" aria-labelledby="projection-title">
-            <h2 id="projection-title" className="label-caps">
+          <section className="card-stitched relative mt-5 overflow-hidden rounded-[26px] bg-tint-mieta p-5" aria-labelledby="projection-title">
+            <h2 id="projection-title" className="label-caps !text-koniczyna-ink">
               {t('beforeYouBuy.resultTitle')}
             </h2>
             <dl className="mt-3 grid grid-cols-3 gap-2">
               {PROJECTION_MONTHS.map((m) => (
-                <div key={m} className="rounded-2xl bg-card/70 px-2 py-3 text-center">
+                <div
+                  key={m}
+                  className={`rounded-2xl px-2 py-3 text-center shadow-2xs ${
+                    m === 12 ? 'border border-koniczyna/25 bg-card' : 'bg-card/75'
+                  }`}
+                >
                   <dt className="text-[12px] font-semibold text-muted">{t(m === 3 ? 'beforeYouBuy.after3' : m === 6 ? 'beforeYouBuy.after6' : 'beforeYouBuy.after12')}</dt>
-                  <dd className="mt-1 font-display text-[1.35rem] leading-tight lining-nums tabular-nums">
+                  <dd className={`mt-1 font-display text-[1.35rem] leading-tight lining-nums tabular-nums ${m === 12 ? 'text-koniczyna-ink' : ''}`}>
                     {formatMoney({ amount: projectedCpw(price, frequency, m), currency: cur })}
                   </dd>
                 </div>

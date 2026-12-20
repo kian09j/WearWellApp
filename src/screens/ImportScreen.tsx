@@ -136,7 +136,7 @@ export function ImportScreen() {
                         <select
                           value={column ?? ''}
                           onChange={(e) => setMapping((m) => ({ ...m, [field]: e.target.value === '' ? undefined : Number(e.target.value) }))}
-                          className="min-h-11 w-full rounded-xl border-[1.5px] border-ink/35 bg-card px-3 text-[15px] focus:border-mak focus:outline-none"
+                          className="min-h-11 w-full rounded-xl border border-ink/18 bg-card px-3 text-[15px] transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
                         >
                           <option value="">{t('csv.notInFile')}</option>
                           {file.headers.map((h, i) => (
@@ -155,7 +155,7 @@ export function ImportScreen() {
                   <select
                     value={cur}
                     onChange={(e) => isCurrencyCode(e.target.value) && setCurrency(e.target.value)}
-                    className="min-h-11 w-full rounded-xl border-[1.5px] border-ink/35 bg-card px-3 text-[15px] focus:border-mak focus:outline-none"
+                    className="min-h-11 w-full rounded-xl border border-ink/18 bg-card px-3 text-[15px] transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
                   >
                     {CURRENCIES.map((c) => (
                       <option key={c} value={c}>

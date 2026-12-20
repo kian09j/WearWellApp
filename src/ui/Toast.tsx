@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
+import { Flower } from './Flower'
 
 interface ToastAction {
   label: string
@@ -38,12 +39,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={show}>
       {children}
-      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-24 z-30 flex justify-center px-4 pb-safe">
+      <div aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-28 z-30 flex justify-center px-4 pb-safe">
         {toast && (
           <div
             key={toast.id}
-            className="pointer-events-auto flex min-h-12 max-w-md items-center gap-3 rounded-full bg-ink py-2 pr-2 pl-5 text-[15px] text-card shadow-lift animate-toast"
+            className="animate-toast pointer-events-auto flex min-h-12 max-w-md items-center gap-2.5 rounded-full border border-card/10 bg-ink py-2 pr-2.5 pl-4 text-[14.5px] text-card shadow-lift"
           >
+            <Flower size={18} petal="var(--color-slonecznik)" inner="var(--color-card)" center="var(--color-mak)" className="shrink-0" />
             <span className="py-1">{toast.message}</span>
             {toast.action && (
               <button
@@ -52,7 +54,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   toast.action!.onClick()
                   setToast(null)
                 }}
-                className="min-h-10 rounded-full px-4 font-semibold text-slonecznik hover:bg-card/10"
+                className="min-h-10 cursor-pointer rounded-full bg-card/10 px-4 font-semibold text-slonecznik transition-colors hover:bg-card/18"
               >
                 {toast.action.label}
               </button>

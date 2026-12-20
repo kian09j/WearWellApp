@@ -32,11 +32,11 @@ export function Sheet({ open, title, onClose, children }: SheetProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
-      className="mx-auto mt-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[28px] bg-paper p-0 text-ink shadow-lift"
+      className="mx-auto mt-auto mb-0 max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-[30px] border-t border-ink/[0.08] bg-paper p-0 text-ink shadow-lift"
     >
       {open && (
         <div className="px-5 pt-3 pb-safe">
-          <div className="mx-auto mb-2 h-1.5 w-10 rounded-full bg-ink/15" aria-hidden="true" />
+          <div className="mx-auto mb-3 h-1.5 w-11 rounded-full bg-ink/15" aria-hidden="true" />
           <div className="flex items-center justify-between gap-3">
             <h2 id={titleId} className="text-[1.6rem]">
               {title}

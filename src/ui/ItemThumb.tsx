@@ -60,24 +60,24 @@ export function ItemTile({ item, wears }: { item: Item; wears: number }) {
   return (
     <Link
       to={`/item/${item.id}`}
-      className="group block rounded-[22px]"
+      className="card-soft group block rounded-[24px] p-2 pb-3 transition-[transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-lift active:scale-[0.98]"
       aria-label={[item.name, cpw.kind === 'cpw' ? `${formatMoney(cpw.value)} ${t('cpw.perWear')}` : undefined, wearText].filter(Boolean).join(', ')}
     >
-      <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-card shadow-soft transition-transform duration-150 group-active:scale-[0.98]">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[18px] bg-sand/50">
         <ItemThumb item={item} />
-        <ColourDot item={item} className="absolute top-3 right-3" />
+        <ColourDot item={item} size={15} className="absolute top-2.5 right-2.5 shadow-xs ring-2 ring-card/90" />
         {item.favourite && (
-          <span className="absolute top-2.5 left-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-card/90 text-mak">
-            <Heart size={15} fill="currentColor" aria-hidden="true" />
+          <span className="absolute top-2 left-2 flex h-7 w-7 items-center justify-center rounded-full bg-card/95 text-mak shadow-xs">
+            <Heart size={14} fill="currentColor" aria-hidden="true" />
           </span>
         )}
-        {item.placeholder && <span className="hang-tag absolute bottom-2.5 left-2.5 !text-[11.5px]">{t('wardrobe.addDetails')}</span>}
+        {item.placeholder && <span className="hang-tag absolute bottom-2 left-2 !text-[11px]">{t('wardrobe.addDetails')}</span>}
       </div>
-      <p className="mt-2 truncate px-0.5 text-[15px] font-semibold">{item.name}</p>
-      <p className="truncate px-0.5 text-[13px] text-muted" aria-hidden="true">
+      <p className="mt-2.5 truncate px-1 text-[14.5px] leading-snug font-semibold text-ink">{item.name}</p>
+      <p className="mt-0.5 truncate px-1 text-[12.5px] text-muted" aria-hidden="true">
         {cpwText ? (
           <>
-            <span className="font-semibold text-ink/80">{cpwText}</span> · {wears}×
+            <span className="font-semibold text-koniczyna-ink">{cpwText}</span> · {wears}×
           </>
         ) : (
           wearText

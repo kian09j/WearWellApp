@@ -111,7 +111,7 @@ export function SettingsScreen() {
           <select
             id="currency"
             aria-describedby="currency-hint"
-            className="mt-3 min-h-12 w-full rounded-2xl border-[1.5px] border-ink/15 bg-paper px-4 text-[15px]"
+            className="mt-3 min-h-12 w-full rounded-2xl border border-ink/15 bg-paper px-4 text-[15px] transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
             value={settings?.currency ?? 'PLN'}
             onChange={(e) => {
               if (isCurrencyCode(e.target.value)) void updateSettings({ currency: e.target.value })
@@ -164,7 +164,7 @@ export function SettingsScreen() {
                 aria-describedby="vinted-country-hint"
                 value={settings.vintedCountry}
                 onChange={(e) => void updateSettings({ vintedCountry: e.target.value })}
-                className="mt-2 min-h-12 w-full rounded-2xl border-[1.5px] border-ink/15 bg-paper px-4 text-[15px]"
+                className="mt-2 min-h-12 w-full rounded-2xl border border-ink/15 bg-paper px-4 text-[15px] transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
               >
                 {[...VINTED_COUNTRIES]
                   .map((c) => ({ ...c, name: formatRegion(c.code) }))
@@ -188,7 +188,7 @@ export function SettingsScreen() {
                 aria-describedby="listing-language-hint"
                 value={settings.listingLanguage}
                 onChange={(e) => void updateSettings({ listingLanguage: e.target.value === 'en' ? 'en' : 'pl' })}
-                className="mt-2 min-h-12 w-full rounded-2xl border-[1.5px] border-ink/15 bg-paper px-4 text-[15px]"
+                className="mt-2 min-h-12 w-full rounded-2xl border border-ink/15 bg-paper px-4 text-[15px] transition-[border-color,box-shadow] focus:border-mak focus:ring-3 focus:ring-mak/15 focus:outline-none"
               >
                 <option value="pl">{t('sell.polish')}</option>
                 <option value="en">{t('sell.english')}</option>
@@ -205,7 +205,7 @@ export function SettingsScreen() {
       )}
 
       <Section title={t('settings.data')}>
-        <p className="border-b border-thread bg-tint-mieta/60 px-5 py-4 text-[14px] leading-relaxed text-ink/80">
+        <p className="border-b border-thread bg-tint-mieta/75 px-5 py-4 text-[14px] leading-relaxed text-koniczyna-ink">
           {t('settings.dataPrivacy')}
         </p>
         <ActionRow
@@ -259,13 +259,13 @@ export function SettingsScreen() {
               e.preventDefault()
               openExternal('https://polskapicks.com')
             }}
-            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full border-[1.5px] border-ink/15 px-5 text-[15px] font-semibold hover:border-ink/45"
+            className="mt-4 inline-flex min-h-12 items-center gap-2 rounded-full border border-ink/12 bg-card px-5 text-[15px] font-semibold shadow-soft transition-[border-color,transform] hover:border-ink/30 active:scale-[0.98]"
           >
             {t('settings.visitPolskaPicks')}
             <ExternalLink size={16} aria-hidden="true" />
           </a>
           <p className="mt-4 text-[13px] text-muted">
-            <a href="/privacy.html" target="_blank" rel="noopener" className="font-semibold text-ink underline underline-offset-4" onClick={(e) => {
+            <a href="/privacy.html" target="_blank" rel="noopener" className="font-semibold text-ink underline decoration-ink/25 underline-offset-4 hover:decoration-ink" onClick={(e) => {
               if (isNative()) {
                 e.preventDefault()
                 openExternal('https://www.wearwellapp.com/privacy.html')

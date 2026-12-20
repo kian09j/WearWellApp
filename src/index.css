@@ -1,40 +1,41 @@
 @import 'tailwindcss';
 
-/* Polska Picks "Łąka" (meadow) palette: cream paper, warm ink, Polish wildflower accents.
-   Same values as polskapicks.com so the two feel like one family. */
+/* WearWell Porcelain Studio palette: crisp alabaster-white surfaces, charcoal ink,
+   and refined botanical accents for a clean, editorial look with gentle whimsy. */
 @theme {
-  --color-paper: #fbf6ec;
-  --color-ink: #2a1d18;
-  --color-card: #fffdf8;
-  --color-muted: #6b5a52; /* 6:1 on paper */
-  --color-thread: #e9ddcb; /* borders */
-  --color-sand: #f2ebdd; /* secondary surfaces */
+  --color-paper: #fafbfd;
+  --color-ink: #181a20;
+  --color-card: #ffffff;
+  --color-muted: #5b6270; /* 6.1:1 on white, 5.9:1 on paper */
+  --color-thread: #e6eaf0; /* crisp hairline borders */
+  --color-sand: #f2f4f8; /* airy secondary surfaces */
 
-  --color-mak: #c73e22; /* poppy, primary: 4.7:1 on paper */
-  --color-mak-strong: #aa341c;
-  --color-mak-soft: #fbe1da;
-  --color-chaber: #4f72c9; /* cornflower, graphics only */
-  --color-chaber-ink: #3a5bae; /* cornflower for text */
-  --color-slonecznik: #f2b53a; /* sunflower */
-  --color-koniczyna: #3e7a4f; /* clover, graphics */
-  --color-koniczyna-ink: #2f6440; /* clover for text: 5.8:1 on mint, 6.5:1 on paper */
-  --color-roz: #f4bfc6; /* rose */
-  --color-bez: #c9b6e4; /* lilac */
+  --color-mak: #c93b4b; /* editorial rose-crimson: 5.15:1 on white */
+  --color-mak-strong: #ab2d3c;
+  --color-mak-soft: #fcebef;
+  --color-chaber: #4d6fe0; /* periwinkle cobalt, graphics */
+  --color-chaber-ink: #3554be; /* cobalt for text: 6.3:1 on white */
+  --color-slonecznik: #e9b43a; /* honey gold, accents */
+  --color-koniczyna: #2f7d57; /* eucalyptus sage, graphics */
+  --color-koniczyna-ink: #215f42; /* eucalyptus for text: 6.4:1 on mint, 7.5:1 on white */
+  --color-roz: #f2b8c6; /* petal rose */
+  --color-bez: #b9aae8; /* cloud lavender */
 
-  --color-tint-roz: #fce4e7;
-  --color-tint-maslo: #fbefd0;
-  --color-tint-niebo: #e5ecfb;
-  --color-tint-mieta: #ddf0e0;
-  --color-tint-bez: #efe8f9;
-  --color-tint-brzoskwinia: #fce3d6;
+  --color-tint-roz: #fdf0f3;
+  --color-tint-maslo: #fef8e3;
+  --color-tint-niebo: #eef3fd;
+  --color-tint-mieta: #eaf6ef;
+  --color-tint-bez: #f4f0fc;
+  --color-tint-brzoskwinia: #fdf1ec;
 
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
   --font-sans: 'Figtree Variable', system-ui, -apple-system, sans-serif;
   --font-hand: 'Caveat', 'Segoe Print', cursive;
 
-  --radius-card: 28px;
-  --shadow-soft: 0 1px 0 rgb(42 29 24 / 0.04), 0 18px 40px -22px rgb(71 41 31 / 0.28);
-  --shadow-lift: 0 1px 0 rgb(42 29 24 / 0.04), 0 26px 50px -24px rgb(71 41 31 / 0.36);
+  --radius-card: 22px;
+  --shadow-soft: 0 1px 2px rgb(24 26 32 / 0.04), 0 10px 26px -16px rgb(24 26 32 / 0.14);
+  --shadow-lift: 0 2px 6px rgb(24 26 32 / 0.06), 0 18px 38px -18px rgb(24 26 32 / 0.22);
+  --shadow-dock: 0 2px 10px rgb(24 26 32 / 0.06), 0 16px 34px -14px rgb(24 26 32 / 0.18);
 }
 
 @layer base {
@@ -54,8 +55,11 @@
     font-size: 16px;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    /* faint paper grain, as on polskapicks.com */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.11 0 0 0 0 0.09 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* crisp porcelain canvas with a whisper-light editorial daylight wash */
+    background-image:
+      radial-gradient(ellipse 75% 280px at 14% 0%, rgb(238 243 253 / 0.8), transparent 72%),
+      radial-gradient(ellipse 65% 260px at 88% 2%, rgb(253 240 243 / 0.65), transparent 70%);
+    background-repeat: no-repeat;
   }
 
   h1,
@@ -65,12 +69,12 @@
     font-weight: 500;
     font-optical-sizing: auto;
     font-variation-settings: 'SOFT' 100, 'WONK' 0;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.022em;
     text-wrap: balance;
   }
 
   ::selection {
-    background: rgb(242 181 58 / 0.55);
+    background: rgb(201 59 75 / 0.16);
     color: var(--color-ink);
   }
 
@@ -99,7 +103,7 @@
 
 @utility label-caps {
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -109,31 +113,48 @@
 @utility card-soft {
   background: var(--color-card);
   border-radius: var(--radius-card);
+  border: 1px solid rgb(24 26 32 / 0.07);
   box-shadow: var(--shadow-soft);
 }
 
-/* a clothing-label chip with a punched hole */
+/* delicate atelier stitch inside special feature cards */
+@utility card-stitched {
+  position: relative;
+  border: 1px solid rgb(24 26 32 / 0.065);
+  box-shadow: var(--shadow-soft);
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: calc(var(--radius-card) - 5px);
+    border: 1px dashed rgb(24 26 32 / 0.085);
+    pointer-events: none;
+  }
+}
+
+/* a crisp clothing-label chip with a punched eyelet */
 @utility hang-tag {
   position: relative;
   display: inline-flex;
   align-items: center;
   border-radius: 999px;
-  padding: 0.25rem 0.75rem 0.25rem 1.5rem;
-  font-size: 12.5px;
+  padding: 0.25rem 0.75rem 0.25rem 1.45rem;
+  font-size: 12px;
   font-weight: 600;
   background: var(--color-card);
-  border: 1.5px solid rgb(42 29 24 / 0.12);
+  border: 1px solid rgb(24 26 32 / 0.1);
+  box-shadow: 0 2px 6px -2px rgb(24 26 32 / 0.1);
   &::before {
     content: '';
     position: absolute;
-    left: 9px;
+    left: 8px;
     top: 50%;
-    width: 7px;
-    height: 7px;
-    margin-top: -3.5px;
+    width: 6.5px;
+    height: 6.5px;
+    margin-top: -3.25px;
     border-radius: 999px;
     background: var(--color-paper);
-    box-shadow: inset 0 0 0 1.5px rgb(42 29 24 / 0.22);
+    box-shadow: inset 0 0 0 1.5px rgb(24 26 32 / 0.22);
   }
 }
 
@@ -147,13 +168,33 @@
 
 @keyframes pop {
   0% {
-    transform: scale(1);
+    transform: scale(0.75);
   }
-  40% {
-    transform: scale(1.25);
+  50% {
+    transform: scale(1.2);
   }
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sway-gentle {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
   }
 }
 
@@ -169,7 +210,15 @@
 }
 
 @utility animate-pop {
-  animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: pop 0.36s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@utility animate-float {
+  animation: float-gentle 4.8s ease-in-out infinite;
+}
+
+@utility animate-sway {
+  animation: sway-gentle 5.2s ease-in-out infinite;
 }
 
 @utility animate-toast {
@@ -177,5 +226,6 @@
 }
 
 dialog::backdrop {
-  background: rgb(42 29 24 / 0.4);
+  background: rgb(24 26 32 / 0.32);
+  backdrop-filter: blur(4px);
 }

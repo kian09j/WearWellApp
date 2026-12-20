@@ -60,7 +60,7 @@ export function QuickAddSheet({ open, onClose }: { open: boolean; onClose: () =>
             close()
             navigate('/scan')
           }}
-          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-tint-niebo px-4 text-[14.5px] font-semibold"
+          className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-chaber/20 bg-tint-niebo px-4 text-[14.5px] font-semibold text-chaber-ink shadow-2xs transition-[background-color,transform] hover:bg-tint-niebo/80 active:scale-[0.98]"
         >
           <Camera size={18} aria-hidden="true" />
           {t('scan.entryQuickAdd')}

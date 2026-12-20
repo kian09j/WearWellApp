@@ -8,9 +8,12 @@ export function ProgressBar({ ratio, label, className = '' }: { ratio: number; l
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={pct}
-      className={`h-2 overflow-hidden rounded-full bg-ink/10 ${className}`}
+      className={`h-2.5 overflow-hidden rounded-full bg-ink/[0.08] p-[1.5px] ${className}`}
     >
-      <div className="h-full rounded-full bg-koniczyna transition-[width] duration-500" style={{ width: `${pct}%` }} />
+      <div
+        className="h-full rounded-full bg-gradient-to-r from-koniczyna to-[#459c72] transition-[width] duration-500"
+        style={{ width: `${pct}%` }}
+      />
     </div>
   )
 }

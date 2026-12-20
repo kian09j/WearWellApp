@@ -6,7 +6,7 @@ import { logWear, unlogWear, updateSettings, useSettings } from '../data'
 import { formatDate, t } from '../i18n'
 import { tapFeedback } from '../platform/haptics'
 import { Button } from '../ui/Button'
-import { Flower } from '../ui/Flower'
+import { Flower, MeadowSprig } from '../ui/Flower'
 import { ItemThumb } from '../ui/ItemThumb'
 import { useToast } from '../ui/Toast'
 
@@ -25,16 +25,21 @@ export function RediscoveryCard({ pick, today, skipped }: { pick: Rediscovery; t
 
   if (pick.wornToday) {
     return (
-      <section className="mb-5 flex items-center gap-4 rounded-[24px] bg-tint-mieta p-4">
-        <Link to={`/item/${item.id}`} className="h-16 w-14 shrink-0 overflow-hidden rounded-2xl bg-card" aria-hidden="true" tabIndex={-1}>
+      <section className="card-stitched mb-5 flex items-center gap-4 overflow-hidden rounded-[26px] bg-tint-mieta p-4">
+        <Link
+          to={`/item/${item.id}`}
+          className="h-16 w-14 shrink-0 overflow-hidden rounded-[16px] border-2 border-card bg-card shadow-sm"
+          aria-hidden="true"
+          tabIndex={-1}
+        >
           <ItemThumb item={item} iconSize={26} />
         </Link>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="label-caps inline-flex items-center gap-1.5 !text-koniczyna-ink">
-            <Flower size={14} petal="var(--color-koniczyna)" inner="var(--color-card)" />
+            <MeadowSprig size={16} />
             {t('rediscovery.welcomeEyebrow')}
           </p>
-          <p className="mt-0.5 text-[15px]">{t('rediscovery.welcomeBody', { name: item.name })}</p>
+          <p className="mt-0.5 text-[15px] text-ink">{t('rediscovery.welcomeBody', { name: item.name })}</p>
         </div>
       </section>
     )
@@ -53,14 +58,29 @@ export function RediscoveryCard({ pick, today, skipped }: { pick: Rediscovery; t
     : t('rediscovery.neverWorn')
 
   return (
-    <section className="mb-5 rounded-[24px] bg-tint-bez p-4" aria-labelledby="rediscovery-name">
-      <div className="flex gap-4">
-        <Link to={`/item/${item.id}`} className="h-[92px] w-[74px] shrink-0 overflow-hidden rounded-2xl bg-card shadow-sm" tabIndex={-1} aria-hidden="true">
+    <section
+      className="card-stitched group relative mb-5 overflow-hidden rounded-[26px] bg-tint-bez p-4.5"
+      aria-labelledby="rediscovery-name"
+    >
+      <Flower
+        size={64}
+        petal="var(--color-card)"
+        inner="var(--color-bez)"
+        center="var(--color-tint-bez)"
+        className="pointer-events-none absolute -top-3 -right-3 opacity-55"
+      />
+      <div className="relative flex gap-4">
+        <Link
+          to={`/item/${item.id}`}
+          className="h-[94px] w-[76px] shrink-0 -rotate-2 overflow-hidden rounded-[18px] border-2 border-card bg-card shadow-soft transition-transform duration-200 group-hover:rotate-0"
+          tabIndex={-1}
+          aria-hidden="true"
+        >
           <ItemThumb item={item} iconSize={32} />
         </Link>
-        <div className="min-w-0">
+        <div className="min-w-0 pr-2">
           <p className="label-caps">{t('rediscovery.eyebrow')}</p>
-          <h2 id="rediscovery-name" className="mt-0.5 text-[1.3rem] leading-tight">
+          <h2 id="rediscovery-name" className="mt-0.5 text-[1.35rem] leading-tight">
             <Link to={`/item/${item.id}`} className="hover:underline">
               {item.name}
             </Link>
@@ -70,11 +90,11 @@ export function RediscoveryCard({ pick, today, skipped }: { pick: Rediscovery; t
           </p>
         </div>
       </div>
-      <div className="mt-3 flex gap-2">
+      <div className="relative mt-3.5 flex gap-2">
         <Button className="min-h-11 flex-1 px-4" onClick={wear}>
           {t('rediscovery.wear')}
         </Button>
-        <Button variant="quiet" className="min-h-11 px-4" onClick={() => void skip()}>
+        <Button variant="ghost" className="min-h-11 px-4" onClick={() => void skip()}>
           {t('rediscovery.skip')}
         </Button>
       </div>

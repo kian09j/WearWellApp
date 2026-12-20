@@ -236,7 +236,7 @@ function Editor({ item, defaultCurrency }: { item: Item; defaultCurrency: Curren
         }}
         noValidate
       >
-        <section aria-labelledby="photo-label">
+        <section aria-labelledby="photo-label" className="card-soft p-5">
           <p id="photo-label" className="font-semibold">
             {t('editor.photo')}
             <span className="ml-1.5 text-[13px] font-normal text-muted">({t('common.optional')})</span>
@@ -244,9 +244,9 @@ function Editor({ item, defaultCurrency }: { item: Item; defaultCurrency: Curren
           <input ref={cameraInput} type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => void pick(e.currentTarget)} />
           <input ref={libraryInput} type="file" accept="image/*" className="hidden" onChange={(e) => void pick(e.currentTarget)} />
           {shownUrl ? (
-            <div className="mt-2 flex items-end gap-4">
-              <div className="aspect-[4/5] w-36 overflow-hidden rounded-[22px] shadow-soft" style={{ background: colourWash({ colour: draft.colour }) }}>
-                <img src={shownUrl} alt="" className="h-full w-full object-contain" />
+            <div className="mt-3 flex items-end gap-4">
+              <div className="aspect-[4/5] w-36 overflow-hidden rounded-[18px] border border-ink/[0.08] p-1 shadow-soft" style={{ background: colourWash({ colour: draft.colour }) }}>
+                <img src={shownUrl} alt="" className="h-full w-full rounded-[14px] object-contain" />
               </div>
               <div className="flex flex-col gap-2">
                 <Button variant="ghost" className="min-h-11 px-4" icon={<Camera size={17} aria-hidden="true" />} disabled={cutoutBusy} onClick={() => cameraInput.current?.click()}>
@@ -261,7 +261,7 @@ function Editor({ item, defaultCurrency }: { item: Item; defaultCurrency: Curren
               </div>
             </div>
           ) : (
-            <div className="mt-2 rounded-[22px] border-2 border-dashed border-ink/15 bg-card/60 p-4">
+            <div className="mt-3 rounded-[18px] border border-dashed border-ink/18 bg-paper/80 p-4">
               <div className="grid grid-cols-2 gap-2">
                 <Button variant="ghost" className="px-3 whitespace-nowrap" icon={<Camera size={18} aria-hidden="true" />} onClick={() => cameraInput.current?.click()}>
                   {t('editor.takePhoto')}

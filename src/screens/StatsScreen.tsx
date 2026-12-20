@@ -18,7 +18,7 @@ import { useToday } from '../ui/useToday'
 import { moneyRecovered } from '../domain/resale'
 import { bestCpw, colourBreakdown, highestCpw, inWardrobe, leastWorn, mostWorn, wardrobeValue, wornShare } from '../domain/stats'
 import { Link } from 'react-router'
-import { Flower } from '../ui/Flower'
+import { Flower, MeadowSprig } from '../ui/Flower'
 import { ColourBars, moneyList, RankedList, StatSection, StatTile } from './StatsWidgets'
 
 function TargetSheet({
@@ -114,12 +114,12 @@ export function StatsScreen() {
   if (!items.some(inWardrobe)) {
     return (
       <Screen title={t('stats.title')}>
-        <section className="card-soft flex flex-col items-center px-6 py-10 text-center">
+        <section className="card-soft card-stitched flex flex-col items-center px-6 py-10 text-center">
           <Flower size={64} petal="var(--color-chaber)" inner="var(--color-card)" />
           <p className="mt-5 max-w-xs text-muted">{t('stats.empty')}</p>
           <Link
             to="/welcome/count"
-            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-mak px-6 text-[15px] font-semibold text-card hover:bg-mak-strong"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-mak px-6 text-[15px] font-semibold text-card shadow-soft hover:bg-mak-strong"
           >
             {t('wardrobe.quickCount')}
           </Link>
@@ -130,14 +130,15 @@ export function StatsScreen() {
 
   return (
     <Screen title={t('stats.title')}>
-      <section className="rounded-[28px] bg-tint-mieta p-6" aria-labelledby="avg-title">
-        <h2 id="avg-title" className="label-caps">
+      <section className="card-stitched relative overflow-hidden rounded-[26px] bg-tint-mieta p-6" aria-labelledby="avg-title">
+        <MeadowSprig size={76} className="pointer-events-none absolute -top-1 right-2 opacity-30" />
+        <h2 id="avg-title" className="label-caps relative !text-koniczyna-ink">
           {t('cpw.average')}
         </h2>
         {main?.cpw !== undefined ? (
           <>
-            <p className="mt-2 font-display text-[3rem] leading-none lining-nums tabular-nums">{money(main.cpw)}</p>
-            <p className="mt-3 text-[14.5px] text-ink/80">
+            <p className="relative mt-2 font-display text-[3.1rem] leading-none lining-nums tabular-nums">{money(main.cpw)}</p>
+            <p className="relative mt-3 text-[14.5px] text-ink/80">
               {t('cpw.averageSummary', {
                 spent: money(main.spent),
                 pieces: t('common.pieces', { count: main.priced }),
@@ -146,10 +147,10 @@ export function StatsScreen() {
             </p>
           </>
         ) : (
-          <p className="mt-2 text-[15px] text-ink/80">{main ? t('cpw.averageNoWears') : t('cpw.averageNoPrices')}</p>
+          <p className="relative mt-2 text-[15px] text-ink/80">{main ? t('cpw.averageNoWears') : t('cpw.averageNoPrices')}</p>
         )}
         {others.length > 0 && (
-          <div className="mt-4 border-t border-ink/10 pt-3 text-[13.5px] text-ink/75">
+          <div className="relative mt-4 border-t border-ink/10 pt-3 text-[13.5px] text-ink/75">
             <p>{t('cpw.otherCurrencies')}</p>
             <ul className="mt-1">
               {others.map((g) => (

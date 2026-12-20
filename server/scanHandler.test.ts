@@ -47,11 +47,21 @@ describe('scan endpoint', () => {
   })
 
   it('rejects malformed requests', async () => {
-    for (const body of ['not json', { ...valid, image: 'short' }, { ...valid, image: `${IMAGE}!` }, { ...valid, mediaType: 'image/gif' }, { ...valid, deviceId: 'x' }]) {
+    for (const body of ['not json', { ...valid, image: 'short' }, { ...valid, image: `${IMAGE}!` }, { ...valid, mediaType: 'image/gif' }, { ...valid, deviceId: 'x' }, { ...valid, mode: 'selfie' }]) {
       const res = await handleScan(request(body), deps())
       expect(res.status).toBe(400)
     }
     expect((await handleScan(request(valid, { method: 'GET' }), deps())).status).toBe(405)
+  })
+
+  it('defaults omitted scan mode to shelf and forwards outfit mode to the model', async () => {
+    const model = vi.fn<ScanModel>(async () => ({ kind: 'ok', json: goodAnswer }))
+    const d = deps(model)
+    expect((await handleScan(request(valid), d)).status).toBe(200)
+    expect(model).toHaveBeenLastCalledWith({ data: IMAGE, mediaType: 'image/webp', mode: 'shelf' })
+
+    expect((await handleScan(request({ ...valid, mode: 'outfit' }), d)).status).toBe(200)
+    expect(model).toHaveBeenLastCalledWith({ data: IMAGE, mediaType: 'image/webp', mode: 'outfit' })
   })
 
   it('stops a device after its daily limit, and tells it when it resets', async () => {
